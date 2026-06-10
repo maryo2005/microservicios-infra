@@ -1,0 +1,36 @@
+# =============================================================================
+# Microcreditos Infrastructure - Example Variable Values
+# =============================================================================
+# Copy this file to terraform.tfvars and fill in your values.
+# NEVER commit terraform.tfvars to version control.
+# =============================================================================
+
+# --- General ---
+project_name = "microcreditos"
+environment  = "dev"
+aws_region   = "us-east-1"
+domain_name  = "microcreditos.com"
+
+# --- Notifications ---
+alert_email = "infra-alerts@microcreditos.com"
+
+# --- Database (RDS PostgreSQL) ---
+db_instance_class        = "db.t3.small"
+db_allocated_storage     = 20
+db_max_allocated_storage = 100
+db_name                  = "microcreditos"
+db_username              = "dbadmin"
+
+# --- ElastiCache (Redis) ---
+cache_node_type  = "cache.t3.small"
+redis_auth_token = "CHANGE_ME_minimum_16_chars"
+
+# --- ECS (Fargate) ---
+ecs_task_cpu     = 512
+ecs_task_memory  = 1024
+ecs_desired_count = 2
+ecs_min_count     = 1
+ecs_max_count     = 10
+
+# --- Safety ---
+enable_deletion_protection = false
