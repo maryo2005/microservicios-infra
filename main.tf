@@ -1,6 +1,4 @@
-# =============================================================================
-# Microcreditos Infrastructure - Root Configuration
-# =============================================================================
+
 
 terraform {
   required_version = ">= 1.5.0"
@@ -49,8 +47,7 @@ data "aws_region" "current" {}
 
 # -----------------------------------------------------------------------------
 # VPC Flow Logs - Supporting Resources (created at root to avoid circular deps)
-# The VPC Flow Logs IAM role has no VPC dependency, so it is safe to create
-# here and pass into the networking module alongside the log group.
+
 # -----------------------------------------------------------------------------
 resource "aws_cloudwatch_log_group" "vpc_flow_logs" {
   name              = "/aws/vpc/${local.name_prefix}-flow-logs"
